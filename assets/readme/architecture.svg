@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="800" viewBox="0 0 1600 800" role="img" aria-label="DSH-DB architecture: agent tools, ctx.fs seam, adapter, daemon and vault">
+  <defs>
+    <style>
+      .bg     { fill:#0b1420; }
+      .band   { fill:#0e1a28; stroke:#1e3348; stroke-width:2; }
+      .bandL  { font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif; font-size:14px; fill:#3fb8cc; letter-spacing:2.5px; font-weight:700; }
+      .node   { fill:#132238; stroke:#2c4b6b; stroke-width:2; }
+      .nodeHi { fill:#0f2b38; stroke:#3fb8cc; stroke-width:2.5; }
+      .nodeNo { fill:#2a1518; stroke:#7d3a3a; stroke-width:2; }
+      .nt     { font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif; font-size:19px; font-weight:600; fill:#e8eef6; }
+      .nd     { font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif; font-size:14px; fill:#8fa6bf; }
+      .ndNo   { font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif; font-size:14px; fill:#e08e8e; }
+      .flow   { stroke:#3f6c93; stroke-width:2.5; fill:none; }
+      .flowD  { stroke:#7d3a3a; stroke-width:2; fill:none; stroke-dasharray:7 7; }
+      .lb     { font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif; font-size:13px; fill:#7c93ad; }
+      .num    { font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif; font-size:12px; font-weight:700; fill:#3fb8cc; }
+      .foot   { font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif; font-size:14px; fill:#5f7691; }
+    </style>
+    <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3f6c93"/>
+    </marker>
+    <marker id="a2r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7d3a3a"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1600" height="800"/>
+
+  <!-- column bands -->
+  <rect class="band" x="40" y="60" width="330" height="640" rx="14"/>
+  <text class="bandL" x="64" y="96">AGENT LAYER</text>
+
+  <rect class="band" x="410" y="60" width="330" height="640" rx="14"/>
+  <text class="bandL" x="434" y="96">HARNESS SEAM</text>
+
+  <rect class="band" x="780" y="60" width="330" height="640" rx="14"/>
+  <text class="bandL" x="804" y="96">DSH-DB DAEMON</text>
+
+  <rect class="band" x="1150" y="60" width="410" height="640" rx="14"/>
+  <text class="bandL" x="1174" y="96">STORAGE</text>
+
+  <!-- AGENT LAYER -->
+  <rect class="node" x="70" y="125" width="270" height="86" rx="10"/>
+  <text class="nt" x="94" y="162">Agent</text>
+  <text class="nd" x="94" y="188">model-issued tool calls</text>
+
+  <rect class="node" x="70" y="245" width="270" height="120" rx="10" stroke="#2e7d5b"/>
+  <text class="nt" x="94" y="282" fill="#6fcf97">File tools</text>
+  <text class="nd" x="94" y="308">write · edit · apply_patch</text>
+  <text class="nd" x="94" y="330">delete · move</text>
+  <text class="nd" x="94" y="352">str_replace_editor</text>
+
+  <rect class="nodeNo" x="70" y="405" width="270" height="130" rx="10"/>
+  <text class="nt" x="94" y="442">Shell · PTY</text>
+  <text class="ndNo" x="94" y="468">external processes</text>
+  <text class="ndNo" x="94" y="496" font-weight="600">bypasses ctx.fs</text>
+  <text class="ndNo" x="94" y="518">not protected</text>
+
+  <path class="flow" d="M205 211 V241" marker-end="url(#a2)"/>
+  <path class="flowD" d="M205 365 V401" marker-end="url(#a2r)"/>
+
+  <!-- HARNESS SEAM -->
+  <rect class="node" x="440" y="245" width="270" height="86" rx="10"/>
+  <text class="nt" x="464" y="282">ctx.fs</text>
+  <text class="nd" x="464" y="308">Provider interface</text>
+
+  <rect class="nodeHi" x="440" y="368" width="270" height="130" rx="10"/>
+  <text class="nt" x="464" y="405" fill="#3fb8cc">DSH-DB Adapter</text>
+  <text class="nd" x="464" y="431">this project</text>
+  <text class="nd" x="464" y="457">wraps the official</text>
+  <text class="nd" x="464" y="479">SandboxedFileSystem</text>
+
+  <rect class="node" x="440" y="535" width="270" height="76" rx="10"/>
+  <text class="nt" x="464" y="568" style="font-size:17px">Official Provider</text>
+  <text class="nd" x="464" y="592">SandboxedFileSystem</text>
+
+  <path class="flow" d="M340 305 H436" marker-end="url(#a2)"/>
+  <path class="flow" d="M575 335 V364" marker-end="url(#a2)"/>
+  <path class="flow" d="M575 502 V531" marker-end="url(#a2)"/>
+
+  <!-- DAEMON -->
+  <rect class="node" x="810" y="150" width="270" height="110" rx="10"/>
+  <text class="nt" x="834" y="188">Transaction engine</text>
+  <text class="nd" x="834" y="214">prepare → mutate</text>
+  <text class="nd" x="834" y="236">→ apply / abort</text>
+
+  <rect class="node" x="810" y="290" width="270" height="86" rx="10"/>
+  <text class="nt" x="834" y="326">Single-instance lock</text>
+  <text class="nd" x="834" y="352">named kernel mutex</text>
+
+  <rect class="node" x="810" y="410" width="270" height="86" rx="10"/>
+  <text class="nt" x="834" y="446">Recovery</text>
+  <text class="nd" x="834" y="472">reconcile · restore</text>
+
+  <!-- STORAGE -->
+  <rect class="node" x="1180" y="150" width="350" height="110" rx="10"/>
+  <text class="nt" x="1204" y="188">SQLite transaction log</text>
+  <text class="nd" x="1204" y="214">WAL · synchronous=FULL</text>
+  <text class="nd" x="1204" y="236">transaction state machine</text>
+
+  <rect class="node" x="1180" y="290" width="350" height="86" rx="10"/>
+  <text class="nt" x="1204" y="326">BLAKE3 CAS</text>
+  <text class="nd" x="1204" y="352">pre-image blobs</text>
+
+  <rect class="node" x="1180" y="406" width="350" height="86" rx="10"/>
+  <text class="nt" x="1204" y="442">Snapshots + manifests</text>
+  <text class="nd" x="1204" y="468">auditable versions</text>
+
+  <rect class="node" x="1180" y="522" width="350" height="86" rx="10"/>
+  <text class="nt" x="1204" y="558">Vault directory</text>
+  <text class="nd" x="1204" y="584">outside every workspace</text>
+
+  <!-- adapter -> daemon (IPC) -->
+  <path class="flow" d="M710 400 H806" marker-end="url(#a2)"/>
+  <text class="lb" x="718" y="390">named pipe IPC</text>
+  <text class="num" x="718" y="428">prepare</text>
+  <text class="num" x="718" y="448">apply</text>
+
+  <!-- daemon -> storage -->
+  <path class="flow" d="M1080 205 H1176" marker-end="url(#a2)"/>
+  <path class="flow" d="M1080 330 H1176" marker-end="url(#a2)"/>
+  <path class="flow" d="M1080 450 H1176" marker-end="url(#a2)"/>
+  <path class="flow" d="M945 496 V560 H1176" marker-end="url(#a2)"/>
+
+  <!-- boundary note -->
+  <text class="foot" x="40" y="742">Protection is enforced at the ctx.fs interface only. There is no kernel filter driver and no OS-level interception.</text>
+  <text class="foot" x="40" y="768">Same-user processes can read and write the Vault directly; DSH-DB provides no ACL isolation.</text>
+</svg>

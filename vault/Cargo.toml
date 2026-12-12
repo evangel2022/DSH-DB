@@ -1,0 +1,47 @@
+[workspace]
+resolver = "2"
+members = [
+    "dsh-db-core",
+    "dsh-db-ipc",
+    "dsh-db-cli",
+    "dsh-db-daemon",
+    "dsh-db-testkit",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+rust-version = "1.85"
+
+[workspace.dependencies]
+# Content addressing
+blake3 = "1.8"
+# Storage
+rusqlite = { version = "0.32", features = ["bundled", "backup"] }
+# Async
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "fs", "time", "sync", "io-util", "process"] }
+# Serialization for the IPC wire protocol
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Errors
+thiserror = "2"
+# Identifiers
+uuid = { version = "1", features = ["v4", "serde"] }
+# Windows named pipes + process token for client identity
+windows-sys = { version = "0.59", features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_Security_Authorization",
+    "Win32_Storage_FileSystem",
+    "Win32_System_IO",
+    "Win32_System_Pipes",
+    "Win32_System_Threading",
+    "Win32_System_Memory",
+    "Win32_System_SystemServices",
+] }
+
+[profile.release]
+opt-level = 2
+debug = false
+lto = "thin"

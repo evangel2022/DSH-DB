@@ -1,0 +1,19 @@
+[package]
+name = "dsh-db-daemon"
+description = "The DSH-DB daemon: owns the vault and serves authenticated named-pipe requests."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "dsh-db-daemon"
+path = "src/main.rs"
+
+[dependencies]
+dsh-db-core = { path = "../dsh-db-core" }
+dsh-db-ipc = { path = "../dsh-db-ipc" }
+serde_json.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows-sys.workspace = true

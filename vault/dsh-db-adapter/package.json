@@ -1,0 +1,33 @@
+{
+  "name": "@dsh-db/fs-adapter",
+  "description": "DSH-DB filesystem provider adapter: protects every model-driven mutation before the official provider applies it.",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "node ../../upstream/deepseek-harness/node_modules/typescript/bin/tsc -p tsconfig.build.json",
+    "typecheck": "node ../../upstream/deepseek-harness/node_modules/typescript/bin/tsc -p tsconfig.json"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "workspace:~",
+    "@deepseek-ai/dsh-fs": "workspace:*",
+    "@deepseek-ai/dsh-fs-sandbox": "workspace:*",
+    "@deepseek-ai/dsh-sandbox": "workspace:*"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "workspace:~",
+    "@deepseek-ai/dsh-fs": "workspace:*",
+    "@deepseek-ai/dsh-fs-sandbox": "workspace:*",
+    "@deepseek-ai/dsh-sandbox": "workspace:*"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,16 @@
+[package]
+name = "dsh-db-cli"
+description = "The DSH-DB recovery and inspection CLI."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "dsh-db"
+path = "src/main.rs"
+
+[dependencies]
+dsh-db-core = { path = "../dsh-db-core" }
+dsh-db-ipc = { path = "../dsh-db-ipc" }
+serde_json.workspace = true

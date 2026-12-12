@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="800" viewBox="0 0 1600 800" role="img" aria-label="DSH-DB transaction state machine">
+  <defs>
+    <style>
+      .bg    { fill:#0b1420; }
+      .ttl   { font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif; font-size:38px; font-weight:600; fill:#e8eef6; }
+      .sub   { font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif; font-size:19px; fill:#8fa6bf; }
+      .st    { fill:#132238; stroke:#2c4b6b; stroke-width:2; }
+      .stOk  { fill:#0f2a22; stroke:#2e7d5b; stroke-width:2; }
+      .stBad { fill:#2a1e10; stroke:#a8763a; stroke-width:2.5; }
+      .stEnd { fill:#1a1a22; stroke:#4a4a5a; stroke-width:2; }
+      .name  { font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif; font-size:18px; font-weight:600; fill:#dbe6f2; }
+      .det   { font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif; font-size:13px; fill:#8fa6bf; }
+      .flow  { stroke:#3f6c93; stroke-width:2.5; fill:none; }
+      .flowW { stroke:#a8763a; stroke-width:2.5; fill:none; }
+      .lb    { font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif; font-size:12.5px; fill:#7c93ad; }
+      .lbW   { font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif; font-size:12.5px; fill:#e0a86f; }
+      .foot  { font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif; font-size:14px; fill:#5f7691; }
+      .note  { font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif; font-size:14px; fill:#6fcf97; }
+    </style>
+    <marker id="s1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3f6c93"/>
+    </marker>
+    <marker id="s2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#a8763a"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1600" height="800"/>
+
+  <text class="ttl" x="80" y="82">Transaction states</text>
+  <text class="sub" x="80" y="118">Every protected operation is recorded as a transaction that ends in exactly one terminal state</text>
+
+  <!-- row 1: happy path + abort -->
+  <rect class="st" x="80" y="170" width="250" height="96" rx="12"/>
+  <text class="name" x="104" y="206">PREPARING</text>
+  <text class="det" x="104" y="232">pre-image being captured</text>
+  <text class="det" x="104" y="252">and written to the CAS</text>
+
+  <path class="flow" d="M334 218 H386" marker-end="url(#s1)"/>
+
+  <rect class="st" x="390" y="170" width="250" height="96" rx="12" stroke="#3fb8cc" stroke-width="2.5"/>
+  <text class="name" x="414" y="206" fill="#3fb8cc">PREPARED</text>
+  <text class="det" x="414" y="232">pre-image is safe</text>
+  <text class="det" x="414" y="252">file not yet touched</text>
+
+  <path class="flow" d="M644 218 H696" marker-end="url(#s1)"/>
+
+  <rect class="st" x="700" y="170" width="250" height="96" rx="12"/>
+  <text class="name" x="724" y="206">APPLYING</text>
+  <text class="det" x="724" y="232">the real filesystem</text>
+  <text class="det" x="724" y="252">operation is running</text>
+
+  <path class="flow" d="M954 218 H1006" marker-end="url(#s1)"/>
+
+  <rect class="stOk" x="1010" y="170" width="250" height="96" rx="12"/>
+  <text class="name" x="1034" y="206" fill="#6fcf97">COMMITTED</text>
+  <text class="det" x="1034" y="232">file matches the</text>
+  <text class="det" x="1034" y="252">intended result</text>
+
+  <!-- terminal marks -->
+  <circle cx="1330" cy="218" r="16" fill="none" stroke="#2e7d5b" stroke-width="2.5"/>
+  <circle cx="1330" cy="218" r="7" fill="#2e7d5b"/>
+  <path class="flow" d="M1264 218 H1310" marker-end="url(#s1)"/>
+
+  <!-- row 2: abort + recovery required -->
+  <rect class="stEnd" x="390" y="380" width="250" height="96" rx="12"/>
+  <text class="name" x="414" y="416" fill="#a0a0b0">ABORTED</text>
+  <text class="det" x="414" y="442">file still matches</text>
+  <text class="det" x="414" y="462">the recorded pre-image</text>
+
+  <path class="flow" d="M515 270 V376" marker-end="url(#s1)"/>
+  <text class="lb" x="524" y="300">nothing changed</text>
+  <path class="flow" d="M825 270 V376" marker-end="url(#s1)"/>
+  <text class="lb" x="834" y="300">write refused</text>
+
+  <rect class="stBad" x="700" y="380" width="330" height="120" rx="12"/>
+  <text class="name" x="724" y="416" fill="#e0a86f">RECOVERY_REQUIRED</text>
+  <text class="det" x="724" y="444">the file matches neither the pre-image</text>
+  <text class="det" x="724" y="464">nor the intended result</text>
+  <text class="det" x="724" y="486">→ a human must decide</text>
+
+  <path class="flowW" d="M515 476 V508 H696" marker-end="url(#s2)"/>
+  <path class="flowW" d="M825 270 V376" marker-end="url(#s2)"/>
+
+  <rect class="stOk" x="1060" y="380" width="200" height="96" rx="12"/>
+  <text class="name" x="1084" y="416" fill="#6fcf97">RECOVERED</text>
+  <text class="det" x="1084" y="442">operator resolved</text>
+  <text class="det" x="1084" y="462">the transaction</text>
+
+  <path class="flowW" d="M1034 440 H1056" marker-end="url(#s2)"/>
+
+  <!-- notes -->
+  <rect x="80" y="530" width="1440" height="120" rx="12" fill="#111c2b" stroke="#24405c" stroke-width="2"/>
+  <text class="name" x="108" y="568" style="font-size:17px">What this state does and does not mean</text>
+  <text class="note" x="108" y="598">The data is not necessarily corrupted — the current content may be perfectly valid, it is simply not one of the two states DSH-DB recorded.</text>
+  <text class="det" x="108" y="624">Recovery has deliberately NOT been performed. DSH-DB never guesses and never overwrites; the transaction stays listed until a human resolves it.</text>
+
+  <text class="foot" x="80" y="716">PREPARED means the pre-image is already stored, so the previous content can always be restored.</text>
+  <text class="foot" x="80" y="742">Process death is not power loss: crash recovery restores a deterministic state, but power-loss durability remains unverified.</text>
+  <text class="foot" x="80" y="768">recovery run is idempotent — repeating it reports the same decision and changes no file.</text>
+</svg>

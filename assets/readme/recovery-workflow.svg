@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="800" viewBox="0 0 1600 800" role="img" aria-label="DSH-DB recovery workflow: stop, inspect, decide, apply, re-check">
+  <defs>
+    <style>
+      .bg    { fill:#0b1420; }
+      .ttl   { font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif; font-size:38px; font-weight:600; fill:#e8eef6; }
+      .sub   { font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif; font-size:19px; fill:#8fa6bf; }
+      .lane  { fill:#0e1a28; stroke:#1e3348; stroke-width:2; }
+      .stepN { font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif; font-size:15px; font-weight:700; fill:#3fb8cc; letter-spacing:1.5px; }
+      .stepT { font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif; font-size:21px; font-weight:600; fill:#e8eef6; }
+      .stepD { font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif; font-size:14px; fill:#8fa6bf; }
+      .cmd   { font-family:'Cascadia Mono',Consolas,monospace; font-size:13px; fill:#8fd4e0; }
+      .brT   { font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif; font-size:14px; font-weight:600; fill:#d8e4f0; }
+      .brD   { font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif; font-size:13px; fill:#7c93ad; }
+      .flow  { stroke:#3f6c93; stroke-width:2.5; fill:none; }
+      .foot  { font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif; font-size:14px; fill:#5f7691; }
+      .warn  { font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif; font-size:14px; fill:#e0a86f; }
+    </style>
+    <marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3f6c93"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1600" height="800"/>
+
+  <text class="ttl" x="80" y="86">Recovery workflow</text>
+  <text class="sub" x="80" y="122">What to do when a transaction is left in RECOVERY_REQUIRED</text>
+
+  <!-- ===== the five horizontal stages ===== -->
+  <g>
+    <!-- 1 -->
+    <rect class="lane" x="80" y="170" width="270" height="200" rx="12"/>
+    <text class="stepN" x="106" y="208">STEP 1</text>
+    <text class="stepT" x="106" y="248">Stop writing</text>
+    <text class="stepD" x="106" y="282">Do not keep editing the</text>
+    <text class="stepD" x="106" y="304">affected files.</text>
+    <text class="stepD" x="106" y="336">Further writes only make</text>
+    <text class="stepD" x="106" y="356">the state harder to read.</text>
+
+    <path class="flow" d="M354 270 H392" marker-end="url(#a3)"/>
+
+    <!-- 2 -->
+    <rect class="lane" x="400" y="170" width="270" height="200" rx="12"/>
+    <text class="stepN" x="426" y="208">STEP 2</text>
+    <text class="stepT" x="426" y="248">Inspect</text>
+    <text class="cmd" x="426" y="282">recovery list</text>
+    <text class="cmd" x="426" y="306">transaction inspect</text>
+    <text class="cmd" x="426" y="330">snapshot list</text>
+    <text class="stepD" x="426" y="358">Compare the file on disk</text>
+
+    <path class="flow" d="M674 270 H712" marker-end="url(#a3)"/>
+
+    <!-- 3 -->
+    <rect class="lane" x="720" y="170" width="270" height="200" rx="12" stroke="#3fb8cc" stroke-width="2.5"/>
+    <text class="stepN" x="746" y="208">STEP 3</text>
+    <text class="stepT" x="746" y="248">Decide</text>
+    <text class="stepD" x="746" y="282">Which version is correct?</text>
+    <text class="stepD" x="746" y="312">DSH-DB does not guess.</text>
+    <text class="warn"  x="746" y="344">If unsure — stop here.</text>
+
+    <path class="flow" d="M994 270 H1032" marker-end="url(#a3)"/>
+
+    <!-- 4 -->
+    <rect class="lane" x="1040" y="170" width="230" height="200" rx="12"/>
+    <text class="stepN" x="1066" y="208">STEP 4</text>
+    <text class="stepT" x="1066" y="248">Apply</text>
+    <text class="cmd" x="1066" y="282">snapshot restore</text>
+    <text class="cmd" x="1066" y="306">recovery run</text>
+    <text class="stepD" x="1066" y="340">or accept current</text>
+    <text class="stepD" x="1066" y="360">content unchanged</text>
+
+    <path class="flow" d="M1274 270 H1312" marker-end="url(#a3)"/>
+
+    <!-- 5 -->
+    <rect class="lane" x="1320" y="170" width="200" height="200" rx="12"/>
+    <text class="stepN" x="1346" y="208">STEP 5</text>
+    <text class="stepT" x="1346" y="248">Re-check</text>
+    <text class="cmd" x="1346" y="282">recovery list</text>
+    <text class="cmd" x="1346" y="306">integrity check</text>
+    <text class="stepD" x="1346" y="340">Then resume normal</text>
+    <text class="stepD" x="1346" y="360">operation.</text>
+  </g>
+
+  <!-- ===== decision outcomes ===== -->
+  <text class="stepN" x="80" y="436">OUTCOMES OF STEP 3</text>
+  <g>
+    <rect x="80" y="456" width="460" height="104" rx="10" fill="#0f2a22" stroke="#2e7d5b" stroke-width="2"/>
+    <text class="brT" x="104" y="490" fill="#6fcf97">Pre-image is correct</text>
+    <text class="brD" x="104" y="518">Restore the recorded pre-image with</text>
+    <text class="cmd" x="104" y="542">snapshot restore &lt;id&gt;</text>
+
+    <rect x="560" y="456" width="460" height="104" rx="10" fill="#0f2a22" stroke="#2e7d5b" stroke-width="2"/>
+    <text class="brT" x="584" y="490" fill="#6fcf97">Current content is correct</text>
+    <text class="brD" x="584" y="518">Leave the file as it is and record the decision,</text>
+    <text class="brD" x="584" y="542">then continue to step 5</text>
+
+    <rect x="1040" y="456" width="480" height="104" rx="10" fill="#2a1518" stroke="#7d3a3a" stroke-width="2"/>
+    <text class="brT" x="1064" y="490" fill="#eb8f8f">Cannot decide</text>
+    <text class="brD" x="1064" y="518">STOP. Preserve evidence. Do not hand-edit the</text>
+    <text class="brD" x="1064" y="542">SQLite database or delete snapshots.</text>
+  </g>
+
+  <!-- ===== state machine strip ===== -->
+  <text class="stepN" x="80" y="626">TRANSACTION STATES</text>
+  <g font-family="Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="14">
+    <rect x="80"  y="646" width="150" height="46" rx="8" fill="#132238" stroke="#2c4b6b" stroke-width="1.5"/>
+    <text x="155" y="674" fill="#c8d8e8" text-anchor="middle">PREPARED</text>
+
+    <rect x="270" y="646" width="150" height="46" rx="8" fill="#132238" stroke="#2c4b6b" stroke-width="1.5"/>
+    <text x="345" y="674" fill="#c8d8e8" text-anchor="middle">APPLYING</text>
+
+    <rect x="460" y="646" width="150" height="46" rx="8" fill="#0f2a22" stroke="#2e7d5b" stroke-width="1.5"/>
+    <text x="535" y="674" fill="#6fcf97" text-anchor="middle">COMMITTED</text>
+
+    <rect x="650" y="646" width="150" height="46" rx="8" fill="#1a1a22" stroke="#4a4a5a" stroke-width="1.5"/>
+    <text x="725" y="674" fill="#a0a0b0" text-anchor="middle">ABORTED</text>
+
+    <rect x="840" y="646" width="230" height="46" rx="8" fill="#2a1e10" stroke="#a8763a" stroke-width="1.8"/>
+    <text x="955" y="674" fill="#e0a86f" text-anchor="middle">RECOVERY_REQUIRED</text>
+
+    <rect x="1110" y="646" width="150" height="46" rx="8" fill="#132238" stroke="#2c4b6b" stroke-width="1.5"/>
+    <text x="1185" y="674" fill="#c8d8e8" text-anchor="middle">RECOVERING</text>
+
+    <rect x="1300" y="646" width="150" height="46" rx="8" fill="#0f2a22" stroke="#2e7d5b" stroke-width="1.5"/>
+    <text x="1375" y="674" fill="#6fcf97" text-anchor="middle">RECOVERED</text>
+  </g>
+
+  <text class="foot" x="80" y="742">recovery run is safe to repeat: it never guesses, never overwrites a file, and creates no new snapshots.</text>
+  <text class="foot" x="80" y="768">Recovery restores files that DSH-DB has snapshots for. It cannot recover Shell, PTY or other out-of-process edits.</text>
+</svg>

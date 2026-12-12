@@ -1,0 +1,94 @@
+# =============================================================================
+# DSH-DB .gitignore
+#
+# Purpose: keep internal audit material, runtime data, build output and local
+# machine state out of version control. The public release whitelist lives in
+# the internal report G1-E0-RELEASE-WHITELIST.md; this file only suppresses
+# paths — it does NOT authorise publishing anything that remains tracked.
+#
+# Rules are anchored with a leading "/" where they refer to the repository root,
+# so a nested directory with a similar name cannot be caught by accident.
+# =============================================================================
+
+# --- Internal audit & development material (never publish) -------------------
+/reports/
+/spike-*/
+/test-config/
+/test-workspaces/
+
+# --- Upstream checkout (a dependency, not our source) ------------------------
+/upstream/
+
+# --- Dependencies ------------------------------------------------------------
+node_modules/
+**/node_modules/
+.pnpm-store/
+
+# --- Rust build output -------------------------------------------------------
+/target/
+**/target/
+*.rs.bk
+
+# --- TypeScript build output (generated from src by `npm run build`) ---------
+/vault/dsh-db-adapter/lib/
+
+# --- Runtime & user data -----------------------------------------------------
+/vault-data/
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.db
+*.db-wal
+*.db-shm
+/journal/
+/manifests/
+
+# --- Local backups & staging -------------------------------------------------
+/backups/
+/backup/
+/staging/
+*.backup/
+*.bak
+
+# --- Logs, dumps, temporary exports -----------------------------------------
+*.log
+*.dmp
+*.dump
+*.stackdump
+dsh-db-daemon.log
+dsh-db.log
+/*.zip
+/export/
+/tmp/
+/temp/
+
+# --- Credentials & local machine configuration -------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.keystore
+/credentials/
+*.credentials.yaml
+/overrides.local.*
+*.local.json
+
+# --- Editor / OS noise -------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- internal test assets (excluded from the public release) -----------------
+# The 8 probe/seed binaries and the phase-named test suite are internal
+# research tooling. Only src/bin/probe.rs is a product runtime dependency and
+# is tracked explicitly; everything else under these paths stays local.
+/vault/dsh-db-testkit/tests/
+/vault/dsh-db-testkit/src/bin/*
+!/vault/dsh-db-testkit/src/bin/probe.rs

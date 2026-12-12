@@ -1,0 +1,57 @@
+[package]
+name = "dsh-db-testkit"
+description = "Integration harness: drives the real daemon over a real named pipe and emits machine-readable evidence."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "dsh-db-probe"
+path = "src/bin/probe.rs"
+
+[[bin]]
+name = "dsh-db-perf"
+path = "src/bin/perf_baseline.rs"
+
+[[bin]]
+name = "seed"
+path = "src/bin/seed.rs"
+
+[[bin]]
+name = "hlprobe"
+path = "src/bin/hlprobe.rs"
+
+[[bin]]
+name = "restoreprobe"
+path = "src/bin/restoreprobe.rs"
+
+[[bin]]
+name = "seed1"
+path = "src/bin/seed1.rs"
+
+[[bin]]
+name = "patchprobe"
+path = "src/bin/patchprobe.rs"
+
+[[bin]]
+name = "raceprobe"
+path = "src/bin/raceprobe.rs"
+
+[[bin]]
+name = "seed7"
+path = "src/bin/seed7.rs"
+
+[dependencies]
+dsh-db-core = { path = "../dsh-db-core" }
+dsh-db-ipc = { path = "../dsh-db-ipc" }
+blake3.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+rusqlite.workspace = true
+uuid.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows-sys.workspace = true

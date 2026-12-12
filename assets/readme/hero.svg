@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="DSH-DB: AI file transaction protection and recovery">
+  <defs>
+    <style>
+      .bg      { fill:#0b1420; }
+      .grid    { stroke:#16273a; stroke-width:1; }
+      .title   { font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif; font-size:64px; font-weight:600; fill:#e8eef6; }
+      .sub     { font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif; font-size:26px; fill:#8fa6bf; }
+      .kicker  { font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif; font-size:20px; fill:#3fb8cc; letter-spacing:3px; }
+      .stageN  { font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif; font-size:15px; font-weight:700; fill:#3fb8cc; letter-spacing:2px; }
+      .stageT  { font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif; font-size:24px; font-weight:600; fill:#e8eef6; }
+      .stageD  { font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif; font-size:15px; fill:#8fa6bf; }
+      .box     { fill:#111c2b; stroke:#24405c; stroke-width:2; }
+      .boxHi   { fill:#132638; stroke:#3fb8cc; stroke-width:2; }
+      .arrow   { stroke:#3a5876; stroke-width:3; fill:none; }
+      .foot    { font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif; font-size:17px; fill:#5f7691; }
+      .chip    { font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif; font-size:15px; fill:#8fa6bf; }
+    </style>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3a5876"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1600" height="900"/>
+  <g class="grid">
+    <path d="M0 200 H1600 M0 400 H1600 M0 600 H1600 M0 800 H1600" opacity="0.5"/>
+    <path d="M200 0 V900 M600 0 V900 M1000 0 V900 M1400 0 V900" opacity="0.35"/>
+  </g>
+
+  <!-- header -->
+  <text class="kicker" x="100" y="132">DSH-DB</text>
+  <text class="title" x="100" y="212">AI File Transaction Protection &amp; Recovery</text>
+  <text class="sub" x="100" y="262">Write-ahead snapshots and recoverable transactions for agent-driven file edits</text>
+
+  <!-- five stages -->
+  <g>
+    <!-- stage 1 -->
+    <rect class="box" x="100" y="360" width="248" height="210" rx="12"/>
+    <text class="stageN" x="128" y="404">01</text>
+    <text class="stageT" x="128" y="446">File Operation</text>
+    <text class="stageD" x="128" y="486">write · edit · patch</text>
+    <text class="stageD" x="128" y="512">delete · move</text>
+    <text class="stageD" x="128" y="538">via ctx.fs only</text>
+
+    <path class="arrow" d="M356 465 H392" marker-end="url(#ah)"/>
+
+    <!-- stage 2 -->
+    <rect class="box" x="400" y="360" width="248" height="210" rx="12"/>
+    <text class="stageN" x="428" y="404">02</text>
+    <text class="stageT" x="428" y="446">Protection</text>
+    <text class="stageD" x="428" y="486">pre-image captured</text>
+    <text class="stageD" x="428" y="512">before the write</text>
+    <text class="stageD" x="428" y="538">refuse on conflict</text>
+
+    <path class="arrow" d="M656 465 H692" marker-end="url(#ah)"/>
+
+    <!-- stage 3 -->
+    <rect class="box" x="700" y="360" width="248" height="210" rx="12"/>
+    <text class="stageN" x="728" y="404">03</text>
+    <text class="stageT" x="728" y="446">Snapshot</text>
+    <text class="stageD" x="728" y="486">BLAKE3 content store</text>
+    <text class="stageD" x="728" y="512">SQLite transaction log</text>
+    <text class="stageD" x="728" y="538">auditable record</text>
+
+    <path class="arrow" d="M956 465 H992" marker-end="url(#ah)"/>
+
+    <!-- stage 4 -->
+    <rect class="boxHi" x="1000" y="360" width="248" height="210" rx="12"/>
+    <text class="stageN" x="1028" y="404">04</text>
+    <text class="stageT" x="1028" y="446">Recovery</text>
+    <text class="stageD" x="1028" y="486">restore by snapshot</text>
+    <text class="stageD" x="1028" y="512">reconcile unfinished</text>
+    <text class="stageD" x="1028" y="538">RECOVERY_REQUIRED</text>
+
+    <path class="arrow" d="M1256 465 H1292" marker-end="url(#ah)"/>
+
+    <!-- stage 5 -->
+    <rect class="box" x="1300" y="360" width="200" height="210" rx="12"/>
+    <text class="stageN" x="1328" y="404">05</text>
+    <text class="stageT" x="1328" y="446">Verification</text>
+    <text class="stageD" x="1328" y="486">integrity check</text>
+    <text class="stageD" x="1328" y="512">snapshot verify</text>
+    <text class="stageD" x="1328" y="538">byte comparison</text>
+  </g>
+
+  <!-- boundary band -->
+  <rect x="100" y="628" width="1400" height="120" rx="12" fill="#111c2b" stroke="#24405c" stroke-width="2"/>
+  <text class="stageT" x="128" y="672" style="font-size:20px">Scope of protection</text>
+  <text class="stageD" x="128" y="706">Inserted at the Harness <tspan font-weight="600" fill="#c8d8e8">ctx.fs</tspan> seam. Not an OS-level filter, not a kernel driver.</text>
+  <g>
+    <rect x="900" y="654" width="270" height="34" rx="17" fill="#0f2a22" stroke="#2e7d5b"/>
+    <text class="chip" x="1035" y="676" text-anchor="middle" fill="#6fcf97">protected: ctx.fs tools</text>
+    <rect x="1190" y="654" width="280" height="34" rx="17" fill="#2a1518" stroke="#7d3a3a"/>
+    <text class="chip" x="1330" y="676" text-anchor="middle" fill="#eb8f8f">not protected: shell / PTY / subprocess</text>
+  </g>
+
+  <!-- footer -->
+  <text class="foot" x="100" y="822">TOCTOU between prepare and apply is NOT closed · multi-file operations are NOT globally atomic</text>
+  <text class="foot" x="100" y="852">Backups are LOCAL_SAME_DISK_RECOVERY_BACKUP — not independent physical disaster recovery</text>
+  <text class="foot" x="1500" y="852" text-anchor="end">MIT License</text>
+</svg>
